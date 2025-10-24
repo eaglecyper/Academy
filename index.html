@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PowerFit Suplementos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8a2be2;
+            --primary-dark: #6a1cb0;
+            --secondary-color: #121212;
+            --accent-color: #1a1a1a;
+            --text-color: #f0f0f0;
+            --text-muted: #a0a0a0;
+            --success-color: #4CAF50;
+            --danger-color: #f44336;
+            --card-bg: #1e1e1e;
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: rgba(18, 18, 18, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(18, 18, 18, 0.9), rgba(26, 26, 26, 0.8)), 
+                        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 0 2rem;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, var(--primary-color), #d946ef);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: var(--text-muted);
+        }
+
+        /* Products Section */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+        }
+
+        .section-title span {
+            color: var(--primary-color);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(138, 43, 226, 0.2);
+        }
+
+        .product-image {
+            height: 200px;
+            width: 100%;
+            background-color: #2a2a2a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-name {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-description {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--accent-color);
+            padding: 3rem 2rem;
+            margin-top: 5rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-column a:hover {
+            color: var(--primary-color);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            color: var(--text-muted);
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+        }
+
+        .admin-container {
+            background-color: var(--card-bg);
+            width: 90%;
+            max-width: 1000px;
+            height: 90%;
+            margin: 2% auto;
+            border-radius: 15px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .admin-header {
+            background-color: var(--primary-color);
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-header h2 {
+            color: white;
+        }
+
+        .close-admin {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .admin-content {
+            padding: 2rem;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .admin-form {
+            display: grid;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            padding: 0.8rem;
+            border-radius: 8px;
+            border: 1px solid #333;
+            background-color: #2a2a2a;
+            color: var(--text-color);
+            font-size: 1rem;
+        }
+
+        .admin-products {
+            margin-top: 2rem;
+        }
+
+        .product-list {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .product-item {
+            background-color: #2a2a2a;
+            padding: 1rem;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-item-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .section {
+                padding: 3rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-dumbbell"></i>
+                <span>PowerFit</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#products">Produtos</a></li>
+                    <li><a href="#about">Sobre</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn btn-outline" id="loginBtn">Entrar</button>
+                <button class="btn btn-primary" id="adminBtn">Admin</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Potencialize Seus Treinos Com Os Melhores Suplementos</h1>
+            <p>Descubra nossa linha premium de suplementos alimentares desenvolvidos para atletas que buscam máximo desempenho e resultados excepcionais.</p>
+            <button class="btn btn-primary">Ver Produtos</button>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="section" id="products">
+        <h2 class="section-title">Nossos <span>Produtos</span></h2>
+        <div class="products-grid" id="productsGrid">
+            <!-- Products will be loaded here dynamically -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>PowerFit</h3>
+                <p>A melhor seleção de suplementos para seu desempenho atlético. Qualidade e resultados garantidos.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Links Rápidos</h3>
+                <ul>
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#products">Produtos</a></li>
+                    <li><a href="#about">Sobre Nós</a></li>
+                    <li><a href="#contact">Contato</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Contato</h3>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Rua dos Atletas, 123</li>
+                    <li><i class="fas fa-phone"></i> (11) 99999-9999</li>
+                    <li><i class="fas fa-envelope"></i> contato@powerfit.com</li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 PowerFit Suplementos. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-container">
+            <div class="admin-header">
+                <h2>Painel Administrativo</h2>
+                <button class="close-admin" id="closeAdmin">&times;</button>
+            </div>
+            <div class="admin-content">
+                <div class="admin-form">
+                    <h3>Adicionar/Editar Produto</h3>
+                    <div class="form-group">
+                        <label for="productName">Nome do Produto</label>
+                        <input type="text" id="productName" class="form-control" placeholder="Ex: Whey Protein Concentrado">
+                    </div>
+                    <div class="form-group">
+                        <label for="productDescription">Descrição</label>
+                        <textarea id="productDescription" class="form-control" rows="3" placeholder="Descreva o produto..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="productPrice">Preço (R$)</label>
+                        <input type="number" id="productPrice" class="form-control" placeholder="99.90" step="0.01">
+                    </div>
+                    <div class="form-group">
+                        <label for="productImage">URL da Imagem</label>
+                        <input type="text" id="productImage" class="form-control" placeholder="https://exemplo.com/imagem.jpg">
+                    </div>
+                    <div class="form-group">
+                        <button class="btn btn-primary" id="saveProduct">Salvar Produto</button>
+                        <button class="btn btn-outline" id="clearForm">Limpar Formulário</button>
+                    </div>
+                </div>
+
+                <div class="admin-products">
+                    <h3>Produtos Cadastrados</h3>
+                    <div class="product-list" id="adminProductList">
+                        <!-- Admin product list will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-analytics.js";
+        import { 
+            getAuth, 
+            signInWithPopup, 
+            GoogleAuthProvider,
+            signOut,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-auth.js";
+        import { 
+            getFirestore, 
+            collection, 
+            addDoc, 
+            getDocs, 
+            deleteDoc, 
+            doc, 
+            updateDoc,
+            query,
+            where
+        } from "https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js";
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyAJK6cwPO72s7SmRhhpvpBH6WXOfpt9-IE",
+            authDomain: "academy-6c3e1.firebaseapp.com",
+            projectId: "academy-6c3e1",
+            storageBucket: "academy-6c3e1.firebasestorage.app",
+            messagingSenderId: "367555458623",
+            appId: "1:367555458623:web:c4949c88950007e2012a8a",
+            measurementId: "G-MJEFYG79HF"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const provider = new GoogleAuthProvider();
+
+        // DOM Elements
+        const loginBtn = document.getElementById('loginBtn');
+        const adminBtn = document.getElementById('adminBtn');
+        const adminPanel = document.getElementById('adminPanel');
+        const closeAdmin = document.getElementById('closeAdmin');
+        const productsGrid = document.getElementById('productsGrid');
+        const adminProductList = document.getElementById('adminProductList');
+        const saveProductBtn = document.getElementById('saveProduct');
+        const clearFormBtn = document.getElementById('clearForm');
+
+        // Product form elements
+        const productName = document.getElementById('productName');
+        const productDescription = document.getElementById('productDescription');
+        const productPrice = document.getElementById('productPrice');
+        const productImage = document.getElementById('productImage');
+
+        // Current editing product ID
+        let editingProductId = null;
+
+        // Check if user is admin
+        const adminEmail = "pipocalinda247@gmail.com";
+        let isAdmin = false;
+
+        // Auth state observer
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                // User is signed in
+                loginBtn.textContent = 'Sair';
+                isAdmin = user.email === adminEmail;
+                
+                if (isAdmin) {
+                    adminBtn.style.display = 'block';
+                } else {
+                    adminBtn.style.display = 'none';
+                }
+                
+                // Load products for admin panel
+                if (isAdmin) {
+                    loadAdminProducts();
+                }
+            } else {
+                // User is signed out
+                loginBtn.textContent = 'Entrar';
+                adminBtn.style.display = 'none';
+                isAdmin = false;
+            }
+            
+            // Always load products for the main page
+            loadProducts();
+        });
+
+        // Login/Logout functionality
+        loginBtn.addEventListener('click', () => {
+            if (auth.currentUser) {
+                // User is signed in, so sign out
+                signOut(auth).then(() => {
+                    console.log('User signed out');
+                }).catch((error) => {
+                    console.error('Sign out error:', error);
+                });
+            } else {
+                // User is not signed in, so sign in
+                signInWithPopup(auth, provider)
+                    .then((result) => {
+                        console.log('User signed in:', result.user);
+                    }).catch((error) => {
+                        console.error('Sign in error:', error);
+                    });
+            }
+        });
+
+        // Admin panel functionality
+        adminBtn.addEventListener('click', () => {
+            if (isAdmin) {
+                adminPanel.style.display = 'block';
+            }
+        });
+
+        closeAdmin.addEventListener('click', () => {
+            adminPanel.style.display = 'none';
+            resetForm();
+        });
+
+        // Save product
+        saveProductBtn.addEventListener('click', async () => {
+            if (!isAdmin) return;
+            
+            const name = productName.value.trim();
+            const description = productDescription.value.trim();
+            const price = parseFloat(productPrice.value);
+            const image = productImage.value.trim();
+            
+            if (!name || !description || !price || !image) {
+                alert('Por favor, preencha todos os campos!');
+                return;
+            }
+            
+            try {
+                if (editingProductId) {
+                    // Update existing product
+                    const productRef = doc(db, "products", editingProductId);
+                    await updateDoc(productRef, {
+                        name,
+                        description,
+                        price,
+                        image
+                    });
+                    alert('Produto atualizado com sucesso!');
+                } else {
+                    // Add new product
+                    await addDoc(collection(db, "products"), {
+                        name,
+                        description,
+                        price,
+                        image
+                    });
+                    alert('Produto adicionado com sucesso!');
+                }
+                
+                resetForm();
+                loadProducts();
+                loadAdminProducts();
+            } catch (error) {
+                console.error("Error saving product: ", error);
+                alert('Erro ao salvar produto. Tente novamente.');
+            }
+        });
+
+        // Clear form
+        clearFormBtn.addEventListener('click', resetForm);
+
+        // Load products for main page
+        async function loadProducts() {
+            try {
+                const querySnapshot = await getDocs(collection(db, "products"));
+                productsGrid.innerHTML = '';
+                
+                querySnapshot.forEach((doc) => {
+                    const product = doc.data();
+                    const productId = doc.id;
+                    
+                    const productCard = document.createElement('div');
+                    productCard.className = 'product-card';
+                    productCard.innerHTML = `
+                        <div class="product-image">
+                            <img src="${product.image}" alt="${product.name}" style="width:100%;height:100%;object-fit:cover;">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">${product.name}</h3>
+                            <p class="product-description">${product.description}</p>
+                            <div class="product-price">R$ ${product.price.toFixed(2)}</div>
+                            <div class="product-actions">
+                                <button class="btn btn-primary">Comprar</button>
+                            </div>
+                        </div>
+                    `;
+                    
+                    productsGrid.appendChild(productCard);
+                });
+            } catch (error) {
+                console.error("Error loading products: ", error);
+            }
+        }
+
+        // Load products for admin panel
+        async function loadAdminProducts() {
+            if (!isAdmin) return;
+            
+            try {
+                const querySnapshot = await getDocs(collection(db, "products"));
+                adminProductList.innerHTML = '';
+                
+                querySnapshot.forEach((doc) => {
+                    const product = doc.data();
+                    const productId = doc.id;
+                    
+                    const productItem = document.createElement('div');
+                    productItem.className = 'product-item';
+                    productItem.innerHTML = `
+                        <div>
+                            <h4>${product.name}</h4>
+                            <p>R$ ${product.price.toFixed(2)}</p>
+                        </div>
+                        <div class="product-item-actions">
+                            <button class="btn btn-primary edit-product" data-id="${productId}">Editar</button>
+                            <button class="btn btn-danger delete-product" data-id="${productId}">Excluir</button>
+                        </div>
+                    `;
+                    
+                    adminProductList.appendChild(productItem);
+                });
+                
+                // Add event listeners to edit and delete buttons
+                document.querySelectorAll('.edit-product').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const productId = e.target.getAttribute('data-id');
+                        editProduct(productId);
+                    });
+                });
+                
+                document.querySelectorAll('.delete-product').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const productId = e.target.getAttribute('data-id');
+                        deleteProduct(productId);
+                    });
+                });
+            } catch (error) {
+                console.error("Error loading admin products: ", error);
+            }
+        }
+
+        // Edit product
+        async function editProduct(productId) {
+            try {
+                const productRef = doc(db, "products", productId);
+                // In a real app, you would get the document here
+                // For now, we'll just set the editing ID and let the admin fill the form
+                editingProductId = productId;
+                
+                // You would normally populate the form with existing data here
+                // For this example, we'll just show a message
+                alert(`Editando produto com ID: ${productId}. Preencha o formulário com os novos dados.`);
+            } catch (error) {
+                console.error("Error preparing to edit product: ", error);
+            }
+        }
+
+        // Delete product
+        async function deleteProduct(productId) {
+            if (!confirm('Tem certeza que deseja excluir este produto?')) return;
+            
+            try {
+                await deleteDoc(doc(db, "products", productId));
+                alert('Produto excluído com sucesso!');
+                loadProducts();
+                loadAdminProducts();
+            } catch (error) {
+                console.error("Error deleting product: ", error);
+                alert('Erro ao excluir produto. Tente novamente.');
+            }
+        }
+
+        // Reset form
+        function resetForm() {
+            productName.value = '';
+            productDescription.value = '';
+            productPrice.value = '';
+            productImage.value = '';
+            editingProductId = null;
+        }
+
+        // Initialize the page
+        loadProducts();
+    </script>
+</body>
+</html>
